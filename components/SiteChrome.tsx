@@ -19,6 +19,8 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
   const pathname = usePathname();
   const isPortal = pathname === "/portal" || pathname?.startsWith("/portal/");
   const isContract = pathname?.startsWith("/contract/");
+  // The booking landing page: nothing competes with the booking form.
+  const isBook = pathname === "/book";
 
   if (isPortal || isContract) {
     return <>{children}</>;
@@ -29,11 +31,11 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
       <Header />
       <main className="flex-1">{children}</main>
       <Footer />
-      <StickyMobileCTA />
-      <MascotChat />
+      {!isBook && <StickyMobileCTA />}
+      {!isBook && <MascotChat />}
       <SiteAnimations />
       <AmbientMotion />
-      <NewsletterPopup />
+      {!isBook && <NewsletterPopup />}
     </>
   );
 }
