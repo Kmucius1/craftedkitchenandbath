@@ -103,7 +103,7 @@ export default async function BookPage() {
           <h2 style={{ fontFamily: display, fontWeight: 300, fontSize: "clamp(28px, 4vw, 42px)", color: INK, margin: "0 0 28px" }}>
             Real homes, finished by our crew
           </h2>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: 14 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(clamp(150px, 22vw, 260px), 1fr))", gap: 12 }}>
             {gallery.map((g) => (
               <figure key={g.src} style={{ margin: 0, position: "relative", aspectRatio: "4 / 3", overflow: "hidden", borderRadius: 12, background: "#E8ECF0" }}>
                 <Image src={g.src} alt={`${g.title}, ${g.place} FL`} fill sizes="(max-width: 700px) 100vw, 33vw" style={{ objectFit: "cover" }} />
